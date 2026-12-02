@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #04060d;
+  --color-navy: #081028;
+  --color-deep: #0d1938;
+  --color-line: #1c2a52;
+  --color-cyan: #3fe0f0;
+  --color-electric: #3b6cff;
+  --color-violet: #8b5cf6;
+  --color-text: #e6ecf7;
+  --color-muted: #93a1c0;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink text-text font-sans antialiased;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: rgb(63 224 240 / 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Page backdrop: navy depth with faint grid */
+.backdrop {
+  background:
+    radial-gradient(1200px 700px at 78% -10%, rgb(59 108 255 / 0.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 40%, rgb(139 92 246 / 0.08), transparent 60%),
+    linear-gradient(180deg, #050812 0%, #071029 45%, #050812 100%);
+}
+.grid-lines {
+  background-image:
+    linear-gradient(rgb(147 161 192 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(147 161 192 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+}
+
+/* Glass panel */
+.glass {
+  background: linear-gradient(180deg, rgb(13 25 56 / 0.62), rgb(8 16 40 / 0.5));
+  border: 1px solid rgb(147 161 192 / 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Animated gradient border (used on featured surfaces only) */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.gradient-border {
+  position: relative;
+  isolation: isolate;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), #3fe0f0, #3b6cff, #8b5cf6, transparent 55%, #3fe0f0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: spin-border 6s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+.gradient-border:hover::before,
+.gradient-border:focus-within::before,
+.gradient-border.is-active::before {
+  opacity: 1;
+}
+@keyframes spin-border {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Portrait: fade the cropped bottom edge into the page */
+.portrait-mask {
+  mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+}
+
+/* Flowing dashed connector in the RAG diagram */
+.flow-path {
+  stroke-dasharray: 6 10;
+  animation: flow 1.2s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
